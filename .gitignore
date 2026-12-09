@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+imdb.npz
+best_bilstm_model.keras

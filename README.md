@@ -31,20 +31,16 @@ The model is compiled using:
 - Loss Function: Binary Cross-Entropy, appropriate for binary classification tasks.
 - Optimizer: Adam, an efficient gradient-based optimization algorithm.
 - Metrics: Accuracy, to track the performance of the model during training.
-- The model is trained with a batch size of 32 and for 12 epochs. Early stopping is employed to prevent overfitting, and the best model is saved based on validation loss during training.
+- The model is trained with a batch size of 32 for up to 12 epochs. A deterministic 20% split of the training data is used for validation; the separate IMDB test set is evaluated only after training.
 
 **Improvements and Optimizations**
 
 Several optimizations are made to improve both the performance and efficiency of the model:
 
-- Data Loading: tf.data is used for more efficient data pipeline handling, which improves training speed.
-- Early Stopping: Training halts when validation loss does not improve for 3 consecutive epochs, preventing overfitting.
-- Model Checkpointing: The best model based on validation loss is saved during training.
-- Global Max Pooling: This layer is added after the LSTM to capture the most informative features and reduce the risk of overfitting.
 
 **Results**
 
-After training, the model’s performance is evaluated on the test set. The training history is plotted to visualize the loss and accuracy over epochs, providing insight into the model's learning process.
+After training, the model’s performance is evaluated on the test set. The training history is plotted to visualize loss and accuracy over epochs, and the held-out test loss and accuracy are printed after training.
 
 **Requirements**
 
