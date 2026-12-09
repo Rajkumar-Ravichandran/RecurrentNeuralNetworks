@@ -90,10 +90,9 @@ BiLSTM understands the full sentence context before making a decision.
 Words can have different meanings based on context (e.g., *"bank" as a financial institution vs. riverbank).
 BiLSTM considers both previous and future words, leading to richer word embeddings and better sentiment detection.
 
-4. Works Well with Pre-trained Embeddings (Word2Vec, GloVe, BERT)
+4. Can Be Extended with Pre-trained Word Embeddings
 
-BiLSTM can be combined with word embeddings to improve accuracy.
-Pre-trained embeddings provide semantic meaning, while BiLSTM captures contextual relationships.
+BiLSTM models can use pretrained word vectors such as Word2Vec or GloVe. This script does not load pretrained vectors; its trainable embedding layer learns from the IMDB training split.
 
 5. Better Handling of Long Sentences
 
