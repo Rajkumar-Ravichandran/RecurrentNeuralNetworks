@@ -3,6 +3,7 @@
 
 import numpy as np  # For numerical operations and handling arrays
 import tensorflow as tf  # TensorFlow for deep learning and neural networks
+from data_split import train_validation_indices
 from keras.models import Sequential  # Sequential model API for building neural networks
 from keras.preprocessing import sequence  # For preprocessing text data (padding sequences)
 from keras.layers import Dropout, Dense, Embedding, LSTM, Bidirectional, GlobalMaxPooling1D  # Layers for deep learning models
@@ -26,11 +27,7 @@ def main():
     TEST_LABELS = np.array(TEST_LABELS)
 
     # Hold out validation data from training; keep the test set untouched until evaluation.
-    rng = np.random.default_rng(seed=113)
-    indices = rng.permutation(len(TRAIN_REVIEWS))
-    validation_size = int(0.2 * len(indices))
-    validation_indices = indices[:validation_size]
-    training_indices = indices[validation_size:]
+    training_indices, validation_indices = train_validation_indices(len(TRAIN_REVIEWS))
 
     # Define a Bidirectional LSTM model for sentiment analysis
     bi_lstm_model = Sequential()
