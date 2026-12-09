@@ -66,9 +66,11 @@ def main():
     print("Training Accuracy:", training_history.history['accuracy'])
 
     # Plot training loss and accuracy over epochs
-    pyplot.plot(training_history.history['loss'], label='Loss')
-    pyplot.plot(training_history.history['accuracy'], label='Accuracy')
-    pyplot.title('Model Loss vs Accuracy')
+    pyplot.plot(training_history.history['loss'], label='Training Loss')
+    pyplot.plot(training_history.history['val_loss'], label='Validation Loss')
+    pyplot.plot(training_history.history['accuracy'], label='Training Accuracy')
+    pyplot.plot(training_history.history['val_accuracy'], label='Validation Accuracy')
+    pyplot.title('Training and Validation Metrics')
     pyplot.xlabel('Epoch')
     pyplot.ylabel('Value')
     pyplot.legend(loc='upper right')
