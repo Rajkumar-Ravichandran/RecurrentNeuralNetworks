@@ -1,7 +1,4 @@
-import openai
-
-# Set up the OpenAI API key (you should replace this with your actual key)
-openai.api_key = "your_openai_api_key_here"
+"""Print the BiLSTM recreation prompt for use with an external coding assistant."""
 
 # Define the prompt to send to the GenAI
 prompt = """
@@ -37,13 +34,5 @@ Please create a machine learning script using TensorFlow to perform sentiment an
 The script should be fully functional and should follow these instructions to replicate the analysis and model training process described above.
 """
 
-# Generate the response using OpenAI GPT model
-response = openai.Completion.create(
-  model="gpt-4",  # Or any other available model
-  prompt=prompt,
-  max_tokens=1500,  # Adjust depending on how long the response needs to be
-  temperature=0.7  # Adjust creativity/variance in the response
-)
-
-# Output the response
-print(response.choices[0].text.strip())
+if __name__ == "__main__":
+    print(prompt.strip())

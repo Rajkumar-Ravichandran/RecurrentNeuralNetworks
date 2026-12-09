@@ -55,7 +55,17 @@ pip install tensorflow numpy matplotlib
 
 - Clone this repository.
 - Ensure the IMDB dataset is available (TensorFlow automatically downloads it).
-- Run the Python script to train the model.
+- Train and evaluate the model:
+
+  ```bash
+  python Bidirectional-LSTM-Networks
+  ```
+
+To print the companion recreation prompt without making an API request:
+
+```bash
+python Recreate-BLTSM-Model-Using-Prompt > bilstm-recreation-prompt.txt
+```
 
 **Accuracy Improvement using Bidirectional LSTM**
 
