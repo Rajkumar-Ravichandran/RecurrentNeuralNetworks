@@ -24,12 +24,14 @@ Please create a machine learning script using TensorFlow to perform sentiment an
    - Use **ModelCheckpoint** to save the best model based on the validation loss.
 
 5. **Training**:
-   - Train the model for 12 epochs with a **batch size of 32**.
-   - Use **tf.data.Dataset** to create the training and validation datasets for better performance during training (with `prefetch` for optimization).
+   - Set TensorFlow and NumPy random seeds to 113 for reproducibility.
+   - Split the training set deterministically, reserving 20% for validation; do not use the held-out test set for validation or early stopping.
+   - Train for up to 12 epochs with a **batch size of 32** and use the training and validation arrays directly.
    
 6. **Evaluation**:
-   - Print out the **training loss** and **training accuracy** after training.
-   - Plot the **training loss** and **accuracy** over epochs using Matplotlib to visualize the model's performance.
+   - After training, evaluate the restored best model once on the separate IMDB test set and print test loss and accuracy.
+   - Print the training loss and accuracy history.
+   - Plot the training loss and accuracy over epochs using Matplotlib.
 
 The script should be fully functional and should follow these instructions to replicate the analysis and model training process described above.
 """
