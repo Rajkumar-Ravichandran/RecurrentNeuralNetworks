@@ -5,7 +5,7 @@ import numpy as np  # For numerical operations and handling arrays
 import tensorflow as tf  # TensorFlow for deep learning and neural networks
 from keras.models import Sequential  # Sequential model API for building neural networks
 from keras.preprocessing import sequence  # For preprocessing text data (padding sequences)
-from keras.layers import Dropout, Dense, Embedding, LSTM, Bidirectional  # Layers for deep learning models
+from keras.layers import Dropout, Dense, Embedding, LSTM, Bidirectional, GlobalMaxPooling1D  # Layers for deep learning models
 from matplotlib import pyplot  # For data visualization and plotting results
 
 def main():
@@ -32,8 +32,9 @@ def main():
 
     # Define a Bidirectional LSTM model for sentiment analysis
     bi_lstm_model = Sequential()
-    bi_lstm_model.add(Embedding(VOCAB_SIZE, 128, input_length=MAX_SEQUENCE_LENGTH))  # Embedding layer converts words to dense vectors
-    bi_lstm_model.add(Bidirectional(LSTM(64)))  # Bi-LSTM layer captures context from both forward and backward directions
+    bi_lstm_model.add(Embedding(VOCAB_SIZE, 128, input_length=MAX_SEQUENCE_LENGTH, mask_zero=True))  # Ignore padding tokens
+    bi_lstm_model.add(Bidirectional(LSTM(64, return_sequences=True)))  # Preserve token-level context from both directions
+    bi_lstm_model.add(GlobalMaxPooling1D())  # Select the strongest feature across valid timesteps
     bi_lstm_model.add(Dropout(0.5))  # Dropout layer prevents overfitting by randomly deactivating neurons during training
     bi_lstm_model.add(Dense(1, activation='sigmoid'))  # Fully connected layer with sigmoid activation for binary classification
     bi_lstm_model.compile(loss='binary_crossentropy', optimizer='adam', metrics=['accuracy'])  # Compile model with binary cross-entropy loss
