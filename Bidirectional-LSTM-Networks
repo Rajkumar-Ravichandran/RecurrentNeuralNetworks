@@ -65,15 +65,25 @@ def main():
     print("Training Loss:", training_history.history['loss'])
     print("Training Accuracy:", training_history.history['accuracy'])
 
-    # Plot training loss and accuracy over epochs
-    pyplot.plot(training_history.history['loss'], label='Training Loss')
-    pyplot.plot(training_history.history['val_loss'], label='Validation Loss')
-    pyplot.plot(training_history.history['accuracy'], label='Training Accuracy')
-    pyplot.plot(training_history.history['val_accuracy'], label='Validation Accuracy')
-    pyplot.title('Training and Validation Metrics')
-    pyplot.xlabel('Epoch')
-    pyplot.ylabel('Value')
-    pyplot.legend(loc='upper right')
+    # Keep loss and accuracy on independent scales so both trends remain readable.
+    figure, (loss_axis, accuracy_axis) = pyplot.subplots(1, 2, figsize=(12, 5))
+    loss_axis.plot(training_history.history['loss'], label='Training Loss')
+    loss_axis.plot(training_history.history['val_loss'], label='Validation Loss')
+    loss_axis.set_title('Loss')
+    loss_axis.set_xlabel('Epoch')
+    loss_axis.set_ylabel('Binary Cross-Entropy')
+    loss_axis.legend(loc='upper right')
+    loss_axis.grid(True, alpha=0.3)
+
+    accuracy_axis.plot(training_history.history['accuracy'], label='Training Accuracy')
+    accuracy_axis.plot(training_history.history['val_accuracy'], label='Validation Accuracy')
+    accuracy_axis.set_title('Accuracy')
+    accuracy_axis.set_xlabel('Epoch')
+    accuracy_axis.set_ylabel('Accuracy')
+    accuracy_axis.legend(loc='lower right')
+    accuracy_axis.grid(True, alpha=0.3)
+    figure.suptitle('Training and Validation Metrics')
+    figure.tight_layout()
     pyplot.show()
 
 
