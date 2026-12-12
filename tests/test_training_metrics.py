@@ -1,6 +1,6 @@
 import unittest
 
-from training_metrics import epoch_numbers
+from training_metrics import best_validation_epoch, epoch_numbers
 
 
 class TrainingMetricEpochTests(unittest.TestCase):
@@ -20,6 +20,16 @@ class TrainingMetricEpochTests(unittest.TestCase):
             epoch_numbers(
                 {"loss": [1.0], "val_loss": [1.0, 0.9], "accuracy": [0.5], "val_accuracy": [0.5]}
             )
+
+    def test_best_validation_epoch_aligns_with_restored_checkpoint(self):
+        history = {
+            "loss": [0.8, 0.6, 0.5],
+            "val_loss": [0.7, 0.4, 0.5],
+            "accuracy": [0.6, 0.7, 0.8],
+            "val_accuracy": [0.65, 0.75, 0.72],
+        }
+
+        self.assertEqual(best_validation_epoch(history), 2)
 
 
 if __name__ == "__main__":

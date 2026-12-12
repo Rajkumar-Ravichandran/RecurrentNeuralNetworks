@@ -4,7 +4,7 @@
 import numpy as np  # For numerical operations and handling arrays
 import tensorflow as tf  # TensorFlow for deep learning and neural networks
 from data_split import train_validation_indices
-from training_metrics import epoch_numbers
+from training_metrics import best_validation_epoch, epoch_numbers
 from keras.models import Sequential  # Sequential model API for building neural networks
 from keras.preprocessing import sequence  # For preprocessing text data (padding sequences)
 from keras.layers import Dropout, Dense, Embedding, LSTM, Bidirectional, GlobalMaxPooling1D  # Layers for deep learning models
@@ -58,9 +58,11 @@ def main():
         callbacks=callbacks,
     )
 
+    selected_epoch = best_validation_epoch(training_history.history)
     test_loss, test_accuracy = bi_lstm_model.evaluate(TEST_REVIEWS, TEST_LABELS, verbose=0)
     print(f"Test Loss: {test_loss:.4f}")
     print(f"Test Accuracy: {test_accuracy:.4f}")
+    print(f"Test metrics use the best validation-loss checkpoint (epoch {selected_epoch}).")
 
     # Print training history for loss and accuracy
     print("Training Loss:", training_history.history['loss'])
@@ -71,6 +73,8 @@ def main():
     epochs = epoch_numbers(training_history.history)
     loss_axis.plot(epochs, training_history.history['loss'], label='Training Loss')
     loss_axis.plot(epochs, training_history.history['val_loss'], label='Validation Loss')
+    loss_axis.axvline(selected_epoch, color='gray', linestyle='--', alpha=0.7,
+                      label=f'Evaluated checkpoint (epoch {selected_epoch})')
     loss_axis.set_title('Loss')
     loss_axis.set_xlabel('Epoch')
     loss_axis.set_ylabel('Binary Cross-Entropy')
@@ -79,6 +83,8 @@ def main():
 
     accuracy_axis.plot(epochs, training_history.history['accuracy'], label='Training Accuracy')
     accuracy_axis.plot(epochs, training_history.history['val_accuracy'], label='Validation Accuracy')
+    accuracy_axis.axvline(selected_epoch, color='gray', linestyle='--', alpha=0.7,
+                          label=f'Evaluated checkpoint (epoch {selected_epoch})')
     accuracy_axis.set_title('Accuracy')
     accuracy_axis.set_xlabel('Epoch')
     accuracy_axis.set_ylabel('Accuracy')
