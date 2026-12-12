@@ -13,3 +13,10 @@ def epoch_numbers(history):
         raise ValueError("training metric histories must be non-empty and have equal lengths")
 
     return tuple(range(1, next(iter(lengths.values())) + 1))
+
+
+def best_validation_epoch(history):
+    """Return the one-based epoch whose weights are selected by val_loss."""
+    epoch_numbers(history)  # Validate that all plotted metrics align.
+    validation_losses = history["val_loss"]
+    return min(range(len(validation_losses)), key=validation_losses.__getitem__) + 1
