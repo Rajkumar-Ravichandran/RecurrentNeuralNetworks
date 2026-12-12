@@ -1,5 +1,7 @@
 """Small validation helpers for training-history visualizations."""
 
+import math
+
 
 def epoch_numbers(history):
     """Return one-based epoch numbers after checking all plotted histories align."""
@@ -19,4 +21,11 @@ def best_validation_epoch(history):
     """Return the one-based epoch whose weights are selected by val_loss."""
     epoch_numbers(history)  # Validate that all plotted metrics align.
     validation_losses = history["val_loss"]
-    return min(range(len(validation_losses)), key=validation_losses.__getitem__) + 1
+    finite_epochs = [
+        epoch
+        for epoch, loss in enumerate(validation_losses)
+        if math.isfinite(loss)
+    ]
+    if not finite_epochs:
+        raise ValueError("training history has no finite validation loss")
+    return min(finite_epochs, key=validation_losses.__getitem__) + 1
