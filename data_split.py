@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 from numbers import Integral, Real
 
 import numpy as np
@@ -25,7 +26,9 @@ def train_validation_indices(
         raise ValueError("seed must be a non-negative integer")
 
     sample_count = int(sample_count)
-    validation_size = int(validation_fraction * sample_count)
+    # Use the value's decimal representation so products that should be whole
+    # numbers (for example, 0.29 * 100) do not lose a sample to float rounding.
+    validation_size = int(Fraction(str(validation_fraction)) * sample_count)
     if validation_size < 1 or validation_size >= sample_count:
         raise ValueError("validation_fraction must leave at least one sample in each split")
 
