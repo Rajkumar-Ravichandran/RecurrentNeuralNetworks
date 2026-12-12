@@ -4,6 +4,7 @@
 import numpy as np  # For numerical operations and handling arrays
 import tensorflow as tf  # TensorFlow for deep learning and neural networks
 from data_split import train_validation_indices
+from training_metrics import epoch_numbers
 from keras.models import Sequential  # Sequential model API for building neural networks
 from keras.preprocessing import sequence  # For preprocessing text data (padding sequences)
 from keras.layers import Dropout, Dense, Embedding, LSTM, Bidirectional, GlobalMaxPooling1D  # Layers for deep learning models
@@ -67,16 +68,17 @@ def main():
 
     # Keep loss and accuracy on independent scales so both trends remain readable.
     figure, (loss_axis, accuracy_axis) = pyplot.subplots(1, 2, figsize=(12, 5))
-    loss_axis.plot(training_history.history['loss'], label='Training Loss')
-    loss_axis.plot(training_history.history['val_loss'], label='Validation Loss')
+    epochs = epoch_numbers(training_history.history)
+    loss_axis.plot(epochs, training_history.history['loss'], label='Training Loss')
+    loss_axis.plot(epochs, training_history.history['val_loss'], label='Validation Loss')
     loss_axis.set_title('Loss')
     loss_axis.set_xlabel('Epoch')
     loss_axis.set_ylabel('Binary Cross-Entropy')
     loss_axis.legend(loc='upper right')
     loss_axis.grid(True, alpha=0.3)
 
-    accuracy_axis.plot(training_history.history['accuracy'], label='Training Accuracy')
-    accuracy_axis.plot(training_history.history['val_accuracy'], label='Validation Accuracy')
+    accuracy_axis.plot(epochs, training_history.history['accuracy'], label='Training Accuracy')
+    accuracy_axis.plot(epochs, training_history.history['val_accuracy'], label='Validation Accuracy')
     accuracy_axis.set_title('Accuracy')
     accuracy_axis.set_xlabel('Epoch')
     accuracy_axis.set_ylabel('Accuracy')
