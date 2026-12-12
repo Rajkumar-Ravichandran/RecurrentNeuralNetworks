@@ -1,3 +1,4 @@
+import math
 import unittest
 
 from training_metrics import best_validation_epoch, epoch_numbers
@@ -30,6 +31,16 @@ class TrainingMetricEpochTests(unittest.TestCase):
         }
 
         self.assertEqual(best_validation_epoch(history), 2)
+
+    def test_best_validation_epoch_skips_nan_losses(self):
+        history = {
+            "loss": [0.9, 0.8, 0.7],
+            "val_loss": [math.nan, 0.4, 0.3],
+            "accuracy": [0.6, 0.7, 0.8],
+            "val_accuracy": [0.5, 0.6, 0.7],
+        }
+
+        self.assertEqual(best_validation_epoch(history), 3)
 
 
 if __name__ == "__main__":
