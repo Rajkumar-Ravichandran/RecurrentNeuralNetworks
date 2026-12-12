@@ -21,6 +21,11 @@ class TrainValidationSplitTests(unittest.TestCase):
         np.testing.assert_array_equal(first[0], second[0])
         np.testing.assert_array_equal(first[1], second[1])
 
+    def test_fractional_split_size_is_not_reduced_by_float_rounding(self):
+        _, validation = train_validation_indices(100, validation_fraction=0.29)
+
+        self.assertEqual(len(validation), 29)
+
     def test_rejects_invalid_sample_counts(self):
         for value in (0, 1, -1, 1.5, True):
             with self.subTest(value=value), self.assertRaises(ValueError):
