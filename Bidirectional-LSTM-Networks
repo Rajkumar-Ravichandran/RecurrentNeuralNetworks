@@ -4,6 +4,7 @@
 import numpy as np  # For numerical operations and handling arrays
 import tensorflow as tf  # TensorFlow for deep learning and neural networks
 from data_split import train_validation_indices
+from classification_metrics import binary_classification_metrics
 from training_metrics import best_validation_epoch, epoch_numbers
 from keras.models import Sequential  # Sequential model API for building neural networks
 from keras.preprocessing import sequence  # For preprocessing text data (padding sequences)
@@ -59,9 +60,25 @@ def main():
     )
 
     selected_epoch = best_validation_epoch(training_history.history)
-    test_loss, test_accuracy = bi_lstm_model.evaluate(TEST_REVIEWS, TEST_LABELS, verbose=0)
+    test_loss, _ = bi_lstm_model.evaluate(TEST_REVIEWS, TEST_LABELS, verbose=0)
+    test_probabilities = bi_lstm_model.predict(TEST_REVIEWS, batch_size=BATCH_SIZE, verbose=0).ravel()
+    test_metrics = binary_classification_metrics(TEST_LABELS, test_probabilities)
     print(f"Test Loss: {test_loss:.4f}")
-    print(f"Test Accuracy: {test_accuracy:.4f}")
+    for metric in (
+        "accuracy",
+        "precision",
+        "recall",
+        "specificity",
+        "balanced_accuracy",
+        "f1",
+        "expected_calibration_error",
+    ):
+        print(f"Test {metric.replace('_', ' ').title()}: {test_metrics[metric]:.4f}")
+    print(
+        "Test confusion counts (TN, FP, FN, TP): "
+        f"{test_metrics['true_negative']}, {test_metrics['false_positive']}, "
+        f"{test_metrics['false_negative']}, {test_metrics['true_positive']}"
+    )
     print(f"Test metrics use the best validation-loss checkpoint (epoch {selected_epoch}).")
 
     # Print training history for loss and accuracy

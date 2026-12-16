@@ -33,6 +33,14 @@ The model is compiled using:
 - Metrics: Accuracy, to track the performance of the model during training.
 - The model is trained with a batch size of 32 for up to 12 epochs. A deterministic 20% split of the training data is used for validation; the separate IMDB test set is evaluated only after training.
 
+The held-out test report includes precision, recall, specificity, balanced accuracy, F1, confusion counts, and expected calibration error (ECE), in addition to loss and accuracy. ECE summarizes the weighted gap between predicted confidence and observed accuracy across ten equal-width probability bins. These metrics add class-level and probability-quality detail. They do not replace evaluation on new data or prove that the model will generalize beyond IMDB.
+
+Run the dependency-light metric and split tests without downloading IMDB or installing TensorFlow:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 **Improvements and Optimizations**
 
 Several optimizations are made to improve both the performance and efficiency of the model:
